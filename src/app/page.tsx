@@ -1,3 +1,5 @@
+import RequestBuilder from "@/components/RequestBuilder";
+
 export default function Home() {
   return (
     <div className="flex h-screen">
@@ -12,7 +14,7 @@ export default function Home() {
         <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
           Request Builder
         </h1>
-        {/* Method/URL input, headers, body, response will go here */}
+        <RequestBuilder />
       </main>
     </div>
   );
