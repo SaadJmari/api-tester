@@ -1,7 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
 type SavedRequest = {
     id: number;
     name: string;
@@ -9,16 +5,13 @@ type SavedRequest = {
     url: string;
 };
 
-export default function Sidebar() {
-    const [requests, setRequests] = useState<SavedRequest[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+type SidebarProps = {
+    requests: SavedRequest[];
+    isLoading: Boolean;
+}
 
-    useEffect(() => {
-        fetch("/api/requests")
-            .then((res) => res.json())
-            .then((data) => setRequests(data))
-            .finally(() => setIsLoading(false));
-    }, []);
+export default function Sidebar({ requests, isLoading}: SidebarProps) {
+    
 
     return (
         <div>
