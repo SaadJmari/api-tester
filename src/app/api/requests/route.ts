@@ -20,6 +20,21 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
             {error: err instanceof Error ? err.message: "Failed to save request"},
             { status: 500}
-        )
+        );
+    }
+}
+
+export async function GET() {
+    try {
+        const requests = await prisma.savedRequest.findMany({
+            orderBy: {createdAt: "desc"},
+        });
+
+        return NextResponse.json(requests);
+    } catch (err) {
+        return NextResponse.json(
+            {error: err instanceof Error ? err.message : "Failed to fetch requests"},
+            { status: 500},
+        );
     }
 }
