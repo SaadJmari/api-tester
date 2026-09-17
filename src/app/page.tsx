@@ -12,10 +12,20 @@ type SavedRequest = {
   url: string;
 };
 
+type FullSavedRequest = {
+  id: number;
+  name: string;
+  method: string;
+  url: string;
+  headers: Record<string, string> | null;
+  body: string | null;
+};
+
 export default function Home() {
 
   const [requests, setRequests] = useState<SavedRequest[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [selectedRequest, setSelectedRequest] = useState<FullSavedRequest | null>(null);
 
   //useCallback() is used here if something actually changed, so it doesn't re-fetch infinitely
   const fetchRequests = useCallback(() => {
@@ -30,17 +40,23 @@ export default function Home() {
     fetchRequests();
   }, [fetchRequests]);
 
+  const handleSelect = (id: number) => {
+    fetch(`/api/requests/${id}`)
+      .then((res) => res.json())
+      .then((data) => setSelectedRequest(data));
+  };
+
   return (
     <div className="flex h-screen">
       <aside className="w-64 border-r border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
-        <Sidebar requests= {requests} isLoading={isLoading} />
+        <Sidebar requests= {requests} isLoading={isLoading} onSelect={handleSelect} />
       </aside>
 
       <main className="flex-1 p-6">
         <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
           Request Builder
         </h1>
-        <RequestBuilder onSaved={fetchRequests} />
+        <RequestBuilder onSaved={fetchRequests} loadedRequest={selectedRequest} />
       </main>
     </div>
   );

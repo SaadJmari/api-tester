@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const HTTP_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;
 type HttpMethod = (typeof HTTP_METHODS)[number];
@@ -17,11 +17,21 @@ type HeaderRow = {
   value: string;
 };
 
-type RequestBuilderProps = {
-  onSaved: () => void;
+type LoadedRequest = {
+  id: number;
+  name: string;
+  method: string;
+  url: string;
+  headers: Record<string, string> | null;
+  body: string | null;
 };
 
-export default function RequestBuilder({ onSaved }: RequestBuilderProps) {
+type RequestBuilderProps = {
+  onSaved: () => void;
+  loadedRequest: LoadedRequest | null;
+};
+
+export default function RequestBuilder({ onSaved, loadedRequest }: RequestBuilderProps) {
   const [name, setName] = useState("");
   const [method, setMethod] = useState<HttpMethod>("GET");
   const [url, setUrl] = useState("");
@@ -35,6 +45,19 @@ export default function RequestBuilder({ onSaved }: RequestBuilderProps) {
   const [error, setError] = useState<string | null>(null);
 
   const showBodyField = method === "POST" || method === "PUT" || method === "PATCH";
+
+  useEffect(() => {
+  if (loadedRequest) {
+    setName(loadedRequest.name);
+    setMethod(loadedRequest.method as HttpMethod);
+    setUrl(loadedRequest.url);
+    setBody(loadedRequest.body ?? "");
+
+    const headers = loadedRequest.headers ?? {};
+    const rows = Object.entries(headers).map(([key, value]) => ({ key, value }));
+    setHeaderRows(rows.length > 0 ? rows : [{ key: "", value: "" }]);
+  }
+}, [loadedRequest]);
 
   const updateHeaderRow = (index: number, field: "key" | "value", newValue: string) => {
     setHeaderRows((rows) =>
