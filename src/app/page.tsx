@@ -46,10 +46,19 @@ export default function Home() {
       .then((data) => setSelectedRequest(data));
   };
 
+  const handleDelete = (id: number) => {
+  fetch(`/api/requests/${id}`, { method: "DELETE" }).then(() => {
+    fetchRequests();
+    if (selectedRequest?.id === id) {
+      setSelectedRequest(null);
+    }
+  });
+};
+
   return (
     <div className="flex h-screen">
       <aside className="w-64 border-r border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-zinc-950">
-        <Sidebar requests= {requests} isLoading={isLoading} onSelect={handleSelect} />
+        <Sidebar requests= {requests} isLoading={isLoading} onSelect={handleSelect} onDelete={handleDelete} />
       </aside>
 
       <main className="flex-1 p-6">

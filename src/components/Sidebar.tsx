@@ -9,9 +9,10 @@ type SidebarProps = {
   requests: SavedRequest[];
   isLoading: boolean;
   onSelect: (id: number) => void;
+  onDelete: (id: number) => void;
 };
 
-export default function Sidebar({ requests, isLoading, onSelect }: SidebarProps) {
+export default function Sidebar({ requests, isLoading, onSelect, onDelete }: SidebarProps) {
   return (
     <div>
       <h2 className="text-sm font-semibold text-zinc-500 dark:text-zinc-400">
@@ -28,13 +29,24 @@ export default function Sidebar({ requests, isLoading, onSelect }: SidebarProps)
         {requests.map((req) => (
           <li
             key={req.id}
-            onClick={() => onSelect(req.id)}
-            className="cursor-pointer rounded px-2 py-1.5 text-sm hover:bg-zinc-200 dark:hover:bg-zinc-800"
+            className="group flex items-center justify-between rounded px-2 py-1.5 text-sm hover:bg-zinc-200 dark:hover:bg-zinc-800"
           >
-            <span className="mr-2 font-mono text-xs text-zinc-500">
-              {req.method}
-            </span>
-            {req.name}
+            <button
+              onClick={() => onSelect(req.id)}
+              className="flex-1 cursor-pointer text-left"
+            >
+              <span className="mr-2 font-mono text-xs text-zinc-500">
+                {req.method}
+              </span>
+              {req.name}
+            </button>
+
+            <button
+              onClick={() => onDelete(req.id)}
+              className="ml-2 hidden text-zinc-400 hover:text-red-500 group-hover:block"
+            >
+              ✕
+            </button>
           </li>
         ))}
       </ul>

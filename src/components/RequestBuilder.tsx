@@ -56,6 +56,17 @@ export default function RequestBuilder({ onSaved, loadedRequest }: RequestBuilde
     const headers = loadedRequest.headers ?? {};
     const rows = Object.entries(headers).map(([key, value]) => ({ key, value }));
     setHeaderRows(rows.length > 0 ? rows : [{ key: "", value: "" }]);
+
+    setResponse(null);
+    setError(null);
+  } else {
+    setName("");
+    setMethod("GET");
+    setUrl("");
+    setBody("");
+    setHeaderRows([{key: "", value: ""}]);
+    setResponse(null);
+    setError(null);
   }
 }, [loadedRequest]);
 
