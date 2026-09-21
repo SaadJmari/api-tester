@@ -24,3 +24,13 @@ model SavedRequest {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
+
+model RequestHistory {
+  id        Int      @id @default(autoincrement())
+  method    String
+  url       String
+  headers   Json?
+  body      String?
+  status    Int?
+  createdAt DateTime @default(now())
+}
